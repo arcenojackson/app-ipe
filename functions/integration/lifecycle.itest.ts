@@ -5,7 +5,7 @@ import {
   deleteElection,
   setElectionStatus,
 } from "../src/elections/lifecycle";
-import {applyDueBoards} from "../src/elections/transitions";
+import {applyDueBoards, takeoverDate} from "../src/elections/transitions";
 import {
   ADMIN, DIRECTOR, DIRECTOR2, ELECTION, MEMBER, MEMBER2, MEMBER3, OTHER_DIRECTOR,
   OTHER_SOCIETY,
@@ -175,7 +175,9 @@ const transition = async () =>
 const apply = (uid = DIRECTOR) => applyBoard(db, uid, {electionId: ELECTION});
 const ORIGINAL_BOARD = {presidente: [DIRECTOR], vice: [DIRECTOR2]};
 // 01/01/2027 ao meio-dia em São Paulo.
-const JAN_1_NOON = new Date("2027-01-01T15:00:00Z");
+const DAY = 24 * 3600 * 1000;
+const TAKEOVER = takeoverDate(new Date()).getTime();
+const TAKEOVER_NOON = new Date(TAKEOVER + DAY / 2);
 
 describe("applyBoard (registra a diretoria em espera)", () => {
   beforeEach(async () => {
@@ -278,12 +280,12 @@ describe("applyBoard (registra a diretoria em espera)", () => {
   it("depois que a diretoria assumiu, não registra de novo", async () => {
     await decided("presidente", MEMBER2);
     await apply();
-    await applyDueBoards(db, JAN_1_NOON);
+    await applyDueBoards(db, TAKEOVER_NOON);
     await expectCode(apply(), "failed-precondition");
   });
 });
 
-describe("applyDueBoards (rotina de 01/01)", () => {
+describe("applyDueBoards (rotina de 28/12)", () => {
   beforeEach(async () => {
     await clearDb();
     await seedBase("open");
@@ -292,7 +294,7 @@ describe("applyDueBoards (rotina de 01/01)", () => {
   it("antes da vigência não muda nada", async () => {
     await decided("presidente", MEMBER2);
     await apply();
-    const res = await applyDueBoards(db, new Date("2026-12-31T20:00:00Z"));
+    const res = await applyDueBoards(db, new Date(TAKEOVER - 5 * DAY));
     expect(res.applied).toEqual([]);
     expect(await board()).toEqual(ORIGINAL_BOARD);
     expect((await transition())!.status).toBe("pending");
@@ -301,7 +303,7 @@ describe("applyDueBoards (rotina de 01/01)", () => {
   it("na vigência troca só os cargos eleitos e marca como aplicada", async () => {
     await decided("presidente", MEMBER2);
     await apply();
-    const res = await applyDueBoards(db, JAN_1_NOON);
+    const res = await applyDueBoards(db, TAKEOVER_NOON);
     expect(res.applied).toEqual([ELECTION]);
     expect(await board()).toEqual({presidente: [MEMBER2], vice: [DIRECTOR2]});
     const t = (await transition())!;
@@ -317,7 +319,7 @@ describe("applyDueBoards (rotina de 01/01)", () => {
     await decided("secretario2", MEMBER2);
     await decided("tesoureiro", MEMBER3);
     await apply();
-    await applyDueBoards(db, JAN_1_NOON);
+    await applyDueBoards(db, TAKEOVER_NOON);
     expect(await board()).toEqual({
       presidente: [MEMBER],
       "2º secretario(a)": [MEMBER2],
@@ -328,9 +330,9 @@ describe("applyDueBoards (rotina de 01/01)", () => {
   it("rodar de novo não reaplica", async () => {
     await decided("presidente", MEMBER2);
     await apply();
-    await applyDueBoards(db, JAN_1_NOON);
+    await applyDueBoards(db, TAKEOVER_NOON);
     await db.doc(`societies/${SOCIETY}`).update({board: {presidente: ["x"]}});
-    const res = await applyDueBoards(db, JAN_1_NOON);
+    const res = await applyDueBoards(db, TAKEOVER_NOON);
     expect(res.applied).toEqual([]);
     expect(await board()).toEqual({presidente: ["x"]});
   });
@@ -347,7 +349,7 @@ describe("applyDueBoards (rotina de 01/01)", () => {
       status: "pending",
       createdAt: new Date("2026-12-20T12:00:00Z"),
     });
-    const res = await applyDueBoards(db, JAN_1_NOON);
+    const res = await applyDueBoards(db, TAKEOVER_NOON);
     expect(res.applied).toEqual(["e2"]);
     expect(res.failed.map((f) => f.electionId)).toEqual([ELECTION]);
     expect((await transition())!.status).toBe("failed");

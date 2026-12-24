@@ -1,5 +1,6 @@
 import * as functions from "firebase-functions/v1";
 import * as admin from "firebase-admin";
+import {directorIdsOf} from "./elections/directors";
 
 admin.initializeApp();
 
@@ -239,7 +240,7 @@ export const fridayLiturgyReminder = functions
 
           if (societyDoc.exists) {
             const societyData = societyDoc.data();
-            const boardIds = societyData?.board || [];
+            const boardIds = directorIdsOf(societyData?.board);
 
             if (boardIds.length > 0) {
               const boardMembers = await Promise.all(
@@ -286,7 +287,7 @@ export const fridayLiturgyReminder = functions
 
           if (societyDoc.exists) {
             const societyData = societyDoc.data();
-            const boardIds = societyData?.board || [];
+            const boardIds = directorIdsOf(societyData?.board);
 
             if (boardIds.length > 0) {
               const boardMembers = await Promise.all(
@@ -858,7 +859,7 @@ export const mondayPrayerMeetingReminder = functions
         }
 
         const societyData = societyDoc.data();
-        const boardIds = societyData?.board || [];
+        const boardIds = directorIdsOf(societyData?.board);
 
         if (boardIds.length === 0) {
           console.log(

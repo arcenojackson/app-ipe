@@ -38,8 +38,8 @@ String _nameOf(ElectionCargo? cargo, List<ElectionRound> rounds, String id) {
 
 String _effectiveDate(ElectionEvent e) {
   final ms = e.data['effectiveAtMs'];
-  if (ms is! num) return '01/01';
-  // O mandato começa à 0h de São Paulo (UTC-3), sem horário de verão.
+  if (ms is! num) return '28/12';
+  // A posse é à 0h de São Paulo (UTC-3), sem horário de verão.
   final d = DateTime.fromMillisecondsSinceEpoch(ms.toInt(), isUtc: true)
       .subtract(const Duration(hours: 3));
   return '${_two(d.day)}/${_two(d.month)}/${d.year}';

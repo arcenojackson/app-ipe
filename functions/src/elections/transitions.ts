@@ -5,18 +5,22 @@ import {logEvent} from "./common";
 // Brasília não tem horário de verão desde 2019: São Paulo é UTC-3 o ano todo.
 const SAO_PAULO_OFFSET_HOURS = 3;
 
-// Início (00:00 em São Paulo) do próximo 01/01 depois de `now`. As eleições
-// acontecem entre outubro e dezembro, mas a diretoria só assume no ano
-// seguinte; a rotina de 01/01 ao meio-dia já encontra essa data vencida.
-export const nextTermStart = (now: Date): Date => {
+// Posse: 00:00 (São Paulo) do 28/12 do ano em que a diretoria é registrada,
+// para ela já estar no ar na virada do ano. Registro feito entre 28 e 31/12
+// fica vencido na hora e entra na próxima execução da rotina.
+export const takeoverDate = (now: Date): Date => {
   const saoPauloYear = new Date(
     now.getTime() - SAO_PAULO_OFFSET_HOURS * 3600 * 1000
   ).getUTCFullYear();
-  return new Date(Date.UTC(saoPauloYear + 1, 0, 1, SAO_PAULO_OFFSET_HOURS));
+  return new Date(Date.UTC(saoPauloYear, 11, 28, SAO_PAULO_OFFSET_HOURS));
 };
 
+// Registros feitos antes da mudança para 28/12 têm `effectiveAt` em 01/01; a
+// antecedência de 4 dias faz a rotina de 28/12 aplicá-los também.
+const TAKEOVER_LEAD_MS = 4 * 24 * 3600 * 1000;
+
 export const isDue = (effectiveAt: Date, now: Date): boolean =>
-  effectiveAt.getTime() <= now.getTime();
+  effectiveAt.getTime() - TAKEOVER_LEAD_MS <= now.getTime();
 
 export interface ApplyDueResult {
   applied: string[];
