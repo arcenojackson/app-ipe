@@ -1,7 +1,7 @@
 import {FieldValue, Timestamp, type Firestore} from "firebase-admin/firestore";
 import {fail, logEvent, requireString} from "./common";
 import {assertElectionDirector, directorIdsOf} from "./directors";
-import {nextTermStart} from "./transitions";
+import {takeoverDate} from "./transitions";
 import {normalizePositions, REQUIRED_POSITIONS} from "./positions";
 import {parseEligibility} from "./eligibility";
 import {invitePaths} from "./invites";
@@ -72,7 +72,7 @@ export const createElection = async (
 };
 
 // Registra os eleitos (cargos `decided`) como diretoria em espera em
-// `boardTransitions/{electionId}`. Quem assume é a rotina de 01/01
+// `boardTransitions/{electionId}`. Quem assume é a rotina de 28/12
 // (`applyDueBoards`); aqui a diretoria atual não muda. Pode ser repetido até
 // a diretoria assumir: o registro é substituído.
 // A diretoria só se aplica numa eleição em andamento (que passa a Concluída).
@@ -115,7 +115,7 @@ export const applyBoard = async (
   const societyRef = db.doc(`societies/${election.societyId}`);
   const transitionRef = db.doc(`boardTransitions/${electionId}`);
   const electionRef = db.doc(`elections/${electionId}`);
-  const effectiveAt = nextTermStart(new Date());
+  const effectiveAt = takeoverDate(new Date());
   await db.runTransaction(async (tx) => {
     const society = await tx.get(societyRef);
     if (!society.exists) throw fail("not-found", "Sociedade não encontrada.");

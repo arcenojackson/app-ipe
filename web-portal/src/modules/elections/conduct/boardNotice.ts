@@ -1,7 +1,7 @@
 import {positionLabel} from "../types";
 
 /** Aviso depois de registrar a diretoria eleita: ela só assume na data de
- *  vigência (01/01), e a falta de cargo obrigatório é um aviso, não um erro. */
+ *  vigência (28/12), e a falta de cargo obrigatório é um aviso, não um erro. */
 export function boardNotice(res: {
   missingRequired: string[];
   effectiveAtMs: number;

@@ -84,11 +84,12 @@ export const electionPickOldest = functions.https.onCall((data, context) =>
 export const electionApplyBoard =functions.https.onCall((data, context) =>
   applyBoard(admin.firestore(), needDirectorAuth(context).uid, data));
 
-// Mandatos vão de 01/01 a 31/12: a diretoria eleita fica em espera
-// (`boardTransitions`) e assume por esta rotina, todo 01/01 ao meio-dia.
+// A diretoria eleita fica em espera (`boardTransitions`) e assume por esta
+// rotina em 28/12 ao meio-dia. Os dias 29 a 31 pegam o que for registrado
+// depois disso; o que já foi aplicado não é aplicado de novo.
 export const electionApplyDueBoards = functions
   .region("us-central1")
-  .pubsub.schedule("0 12 1 1 *")
+  .pubsub.schedule("0 12 28-31 12 *")
   .timeZone("America/Sao_Paulo")
   .onRun(async () => {
     const res = await applyDueBoards(admin.firestore());
