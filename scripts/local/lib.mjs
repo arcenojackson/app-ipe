@@ -174,7 +174,7 @@ export function installHint(tool) {
     java: isWin
       ? "winget install EclipseAdoptium.Temurin.21.JDK"
       : "brew install --cask temurin@21",
-    flutter: "https://docs.flutter.dev/get-started/install (escolha seu sistema; precisa de Dart 3.9.2+)",
+    flutter: "https://docs.flutter.dev/get-started/install (escolha seu sistema; precisa de Flutter 3.47+)",
   };
   return hints[tool];
 }

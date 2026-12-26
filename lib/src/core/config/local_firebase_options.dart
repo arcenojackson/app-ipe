@@ -40,7 +40,9 @@ class LocalFirebaseOptions {
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'demo-api-key',
+    // O Firebase iOS só aceita chaves com 39 caracteres começando com "A"; a
+    // mesma do GoogleService-Info.plist fictício. Não é uma chave real.
+    apiKey: 'Ademo-ipe-local-fake-key000000000000000',
     appId: '1:000000000000:ios:0000000000000000000000',
     messagingSenderId: '000000000000',
     projectId: 'demo-ipe',

@@ -1,5 +1,5 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Flutter](https://img.shields.io/badge/Flutter-3.35%2B-blue.svg)](https://flutter.dev)
+[![Flutter](https://img.shields.io/badge/Flutter-3.47%2B-blue.svg)](https://flutter.dev)
 
 # App IPE
 
@@ -34,7 +34,7 @@ Este repositório é aberto para que a equipe de voluntários de tecnologia da i
 
 ## Início rápido (ambiente local)
 
-Você precisa de **Git, Node.js 22+, JDK 21+ e Flutter** (Dart 3.9.2+). Não precisa de conta Google/Firebase, cartão, nem de qualquer chave.
+Você precisa de **Git, Node.js 22+, JDK 21+ e Flutter** (3.47+, Dart 3.13+). Não precisa de conta Google/Firebase, cartão, nem de qualquer chave.
 
 ```bash
 git clone https://github.com/arcenojackson/app-ipe.git

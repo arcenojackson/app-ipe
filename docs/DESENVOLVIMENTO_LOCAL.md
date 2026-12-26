@@ -26,7 +26,7 @@ Guia completo para rodar o App IPE (app Flutter, portal web e backend) **somente
 | Git | qualquer | clonar e versionar |
 | Node.js | **22+** | scripts, Functions, portal |
 | JDK | **21+** | exigido pelos emuladores do Firebase (Firestore/Storage) |
-| Flutter | Dart **3.9.2+** (Flutter 3.35+) | o app |
+| Flutter | **3.47+** (Dart 3.13+) | o app |
 | Chrome | atual | rodar o app na web (caminho mais leve) |
 | Android Studio | opcional | emulador Android |
 | Xcode (só macOS) | opcional | simulador iOS |

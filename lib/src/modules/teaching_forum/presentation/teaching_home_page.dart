@@ -19,19 +19,24 @@ class TeachingHomePage extends StatelessWidget {
         children: [
           GlassContainer(
             padding: EdgeInsets.zero,
-            child: ListTile(
-              leading: const Icon(Icons.forum_outlined, color: Colors.white70),
-              title: const Text(
-                'Fórum',
-                style: TextStyle(color: Colors.white, fontWeight: FontWeight.w500),
-              ),
-              subtitle: Text(
-                'Converse com outros professores',
-                style: theme.textTheme.bodySmall?.copyWith(color: Colors.white60),
-              ),
-              trailing: const Icon(Icons.chevron_right, color: Colors.white54),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const ForumListPage()),
+            // Material próprio: sem ele a cor do GlassContainer esconde o efeito
+            // de toque do ListTile (o Flutter 3.47 acusa isso em debug).
+            child: Material(
+              type: MaterialType.transparency,
+              child: ListTile(
+                leading: const Icon(Icons.forum_outlined, color: Colors.white70),
+                title: const Text(
+                  'Fórum',
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.w500),
+                ),
+                subtitle: Text(
+                  'Converse com outros professores',
+                  style: theme.textTheme.bodySmall?.copyWith(color: Colors.white60),
+                ),
+                trailing: const Icon(Icons.chevron_right, color: Colors.white54),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const ForumListPage()),
+                ),
               ),
             ),
           ),
