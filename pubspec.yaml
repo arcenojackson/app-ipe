@@ -20,6 +20,8 @@ version: 1.7.1+23
 
 environment:
   sdk: ^3.9.2
+  # UIScene (iOS 27) e Firebase atual exigem Flutter recente.
+  flutter: ">=3.47.0"
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -40,18 +42,18 @@ dependencies:
   intl: ^0.19.0
   url_launcher: ^6.3.0
   webview_flutter: ^4.4.2
-  firebase_core: ^3.6.0
-  firebase_auth: ^5.3.1
-  cloud_firestore: ^5.4.3
-  cloud_functions: ^5.1.3
-  firebase_analytics: ^11.3.3
-  firebase_crashlytics: ^4.1.3
+  firebase_core: ^5.3.0
+  firebase_auth: ^7.2.0
+  cloud_firestore: ^7.3.0
+  cloud_functions: ^7.2.0
+  firebase_analytics: ^13.2.0
+  firebase_crashlytics: ^6.2.0
   google_sign_in: ^6.2.1
   sign_in_with_apple: ^6.1.3
   table_calendar: ^3.1.2
   package_info_plus: ^9.0.0
   upgrader: ^12.5.0
-  firebase_messaging: ^15.1.3
+  firebase_messaging: ^17.2.0
   flutter_local_notifications: ^18.0.1
   flutter_markdown: ^0.6.18
   path_provider: ^2.1.4
@@ -81,6 +83,11 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # CocoaPods por enquanto: o pacote SwiftPM do Firebase iOS 13 exige
+  # Xcode 26.1+ (Swift tools 6.2.1). Reativar ao publicar com Xcode mais novo.
+  config:
+    enable-swift-package-manager: false
 
   assets:
     - assets/images/logo.png

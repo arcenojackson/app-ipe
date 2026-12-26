@@ -17,6 +17,13 @@ analyzer:
     - web-portal/node_modules/**
     - rules-tests/node_modules/**
     - .emulator-data/**
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 
 linter:
   # The lint rules applied to this project can be customized in the

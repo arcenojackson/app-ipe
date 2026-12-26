@@ -29,7 +29,7 @@ Siga na ordem e **confirme cada passo antes do próximo**. Sistemas: Windows (pr
    | Git | qualquer | `winget install Git.Git` | `xcode-select --install` |
    | Node.js | **22+** | `winget install OpenJS.NodeJS.LTS` | `brew install node@22` |
    | JDK | **21+** (obrigatório: o Firebase CLI 15 recusa o Java 17) | `winget install EclipseAdoptium.Temurin.21.JDK` | `brew install --cask temurin@21` |
-   | Flutter | Dart **3.9.2+** (Flutter 3.35+) | https://docs.flutter.dev/get-started/install/windows | https://docs.flutter.dev/get-started/install/macos |
+   | Flutter | **3.47+** (Dart 3.13+) | https://docs.flutter.dev/get-started/install/windows | https://docs.flutter.dev/get-started/install/macos |
    Depois de instalar, **abra um terminal novo** (o PATH só atualiza em terminais novos).
 3. Rode `npm run doctor` (use `npm run doctor -- --json` para saída estruturada). Ele precisa terminar com "Máquina pronta". Cada pendência traz o comando para resolver.
 4. Rode `npm run setup`. É idempotente e **nunca sobrescreve** arquivos existentes. Ele instala as dependências (raiz, `functions/`, `web-portal/`, `flutter pub get`), compila as Functions e cria os arquivos locais ignorados pelo git.

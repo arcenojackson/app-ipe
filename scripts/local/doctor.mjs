@@ -29,8 +29,8 @@ export async function runDoctor() {
   const fl = flutterInfo();
   if (!fl) add("flutter", "error", "Flutter não encontrado no PATH", installHint("flutter"));
   else if (!fl.dart) add("flutter", "warn", "Flutter encontrado, mas `flutter --version` falhou");
-  else if (!versionAtLeast(parseVersion(fl.dart), [3, 9, 2])) {
-    add("flutter", "error", `Dart ${fl.dart} (precisa 3.9.2+; Flutter ${fl.flutter})`, "flutter upgrade");
+  else if (!versionAtLeast(parseVersion(fl.dart), [3, 13, 0])) {
+    add("flutter", "error", `Dart ${fl.dart} (precisa 3.13+; Flutter ${fl.flutter})`, "flutter upgrade");
   } else add("flutter", "ok", `Flutter ${fl.flutter} (Dart ${fl.dart})`);
 
   if (commandExists("git")) add("git", "ok", "git");
